@@ -1,0 +1,12 @@
+services:
+  flight-agent:
+    build: .
+    container_name: flight-agent
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
