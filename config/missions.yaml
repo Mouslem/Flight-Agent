@@ -1,0 +1,35 @@
+# Flight Agent — missions
+# Each mission is scanned on its own interval. Edit and restart the container
+# (docker compose restart) to apply changes.
+#
+# !!! PLACEHOLDERS: set real dates and alert thresholds before deploying. !!!
+
+defaults:
+  provider: google        # google (free, scrapes Google Flights) | serpapi (paid API, needs SERPAPI_KEY)
+  currency: CAD
+  adults: 1
+  seat: economy           # economy | premium-economy | business | first
+  checked_bags: 1         # fare includes estimated fee for 1 checked bag
+  max_stops: null         # null = any, 0 = nonstop, 1 = up to one stop
+  flex_days: 3            # scan ±3 days around each date
+  interval_minutes: 60    # how often the mission runs
+  max_queries_per_run: 12 # date combos checked per run; the agent rotates
+                          # through the full ±flex grid across runs
+  alert_cooldown_hours: 12
+
+missions:
+  - id: yul-alg
+    name: Montreal → Algiers
+    origin: YUL
+    destination: ALG
+    depart_date: 2027-03-15   # PLACEHOLDER
+    return_date: 2027-03-29   # PLACEHOLDER (delete this line for one-way)
+    alert_below: 1100         # PLACEHOLDER, CAD total round trip
+
+  - id: yul-hkg
+    name: Montreal → Hong Kong
+    origin: YUL
+    destination: HKG
+    depart_date: 2027-04-10   # PLACEHOLDER
+    return_date: 2027-04-24   # PLACEHOLDER
+    alert_below: 1300         # PLACEHOLDER
